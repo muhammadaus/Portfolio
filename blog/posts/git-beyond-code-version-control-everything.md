@@ -2,9 +2,9 @@
 
 ## Introduction: The Unexplored Potential of Git
 
-Git revolutionized software development, but what if we told you it could do the same for spreadsheets, documents, presentations, and more? While Git is synonymous with code, its core principles—tracking changes, branching, merging—are universally applicable to any file type.
+Git can tell you which line changed in a CSV file. Commit an Excel workbook instead, and Git will usually tell you only that the file changed. That difference matters when someone asks what happened to last month’s figures.
 
-This article explores the possibilities, limitations, and future of using Git for non-code files.
+The file format determines how much of that history you can read and whether two people can merge their edits.
 
 ## Why Version Control Everything?
 

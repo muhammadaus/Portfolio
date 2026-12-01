@@ -51,9 +51,9 @@
 <h1>Autonomous Agents: From Claude Code to Self-Running Systems</h1>
 
 <h2>Introduction: The Age of Autonomous AI</h2>
-<p>We're entering an era where AI doesn't just respond to prompts—it takes autonomous action. Tools like <strong>Claude Code</strong> represent a fundamental shift from "AI as assistant" to "AI as agent." But how do you harness this power to build truly autonomous systems?</p>
+<p>With permission, Claude Code can edit a file in your repository and run the tests. Once it can do both, you have a practical decision to make: when should it stop and ask you to review the change?</p>
 
-<p>In this article, I'll explore how to leverage AI agents for autonomous workflows, from simple automation to building systems like <strong>Ralph Wiggum</strong> (an autonomous LLM prompter) and self-improving development pipelines.</p>
+<p>The examples below start with a single task, then use a loop to choose the next prompt based on the previous result.</p>
 
 <h2>What Makes Claude Code Different</h2>
 
@@ -66,7 +66,7 @@
 <li><strong>Git integration</strong> - Commit, push, create branches autonomously</li>
 </ul>
 
-<p><strong>Key insight:</strong> Claude Code doesn't just tell you what to do—it does it.</p>
+<p>Review the diff to see what the agent actually changed.</p>
 
 <pre><code class="language-bash"># Example: Claude Code can autonomously
 # 1. Read your codebase
@@ -92,7 +92,7 @@
 <h2>Building Autonomous Systems</h2>
 
 <h3>Ralph Wiggum: An LLM Prompter</h3>
-<p>One fascinating use case is building AI that prompts other AI—meta-automation. Imagine a system that:</p>
+<p>In the Ralph Wiggum example, one program chooses what to ask the model next. The loop works like this:</p>
 
 <ol>
 <li><strong>Monitors a task queue</strong> - Watches for new work items</li>
@@ -347,7 +347,7 @@ Verify by: Running the rate_limit_test.py suite"
 
 <p>The key is to start small, build safety rails, and gradually expand autonomy as trust develops. Whether you're building an "LLM prompter" like Ralph Wiggum or automating your development workflow, the principles remain the same: clear goals, good context, and robust verification.</p>
 
-<p><strong>The future isn't about AI replacing developers—it's about developers orchestrating AI agents to multiply their impact.</strong></p>
+<p>Before leaving a loop unattended, decide how many times it can retry and what result needs a human review.</p>
 
 <hr>
 

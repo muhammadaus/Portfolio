@@ -1,10 +1,10 @@
 # What to Look at When Optimizing: Spatial Locality Before Tools
 
-Optimization work often starts with the wrong question: "Should I use Rust, Numba, Polars, or another tool?" The better first question is: "What memory access pattern am I asking the CPU to execute?"
+Before choosing between Rust, Numba and Polars, I want to know what happens on the next lookup. Does the CPU read the next item in an array, or does it follow a pointer somewhere else in memory?
 
 The [HL-Optimizer](https://github.com/muhammadaus/HL-Optimizer) benchmark made that distinction concrete. On Monaco OpenStreetMap data, a Rust KdTree was excellent for a long-running server that keeps its spatial index in memory. A Numba flat-grid pipeline was compelling for batch jobs that reload data frequently and scan large contiguous arrays. The deciding factor was not language identity. It was whether the workload benefited more from adaptive pruning or from simple, contiguous memory access.
 
-That is the lens I would use before choosing any optimization stack.
+
 
 ## The Real Bottleneck Is Often Memory
 

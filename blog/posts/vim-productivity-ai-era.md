@@ -2,7 +2,7 @@
 
 ## Introduction: The Vim Paradox in 2025
 
-In an age where AI can generate entire codebases and touch typing speeds are increasingly irrelevant, why do experienced developers still swear by a 50-year-old text editor? The answer lies in understanding what Vim truly is: not a faster way to type, but a fundamentally different approach to text manipulation.
+In Vim, typing ciw lets you replace the word under the cursor without selecting it first. That small edit explains much of the appeal: you can tell the editor what you want to change without spelling out every cursor movement.
 
 ## Touch Typing + Vim: The Perfect Combination
 
@@ -210,7 +210,7 @@ ya{   - yank (copy) around braces
 
 ## Conclusion: Vim as a Thinking Tool
 
-Vim isn't about typing faster—it's about thinking in text transformations. In the AI era, where code generation is commoditized, the ability to efficiently manipulate, refactor, and perfect that code becomes more valuable, not less.
+Typing speed matters less when one command can describe the whole edit. That applies just as well when you review generated code as when you write it yourself.
 
 **Vim teaches you to:**
 - Think compositionally about editing tasks
@@ -218,7 +218,7 @@ Vim isn't about typing faster—it's about thinking in text transformations. In 
 - Automate repetitive edits
 - Work efficiently anywhere (local, remote, limited bandwidth)
 
-Whether you're editing code, documentation, config files, or data, Vim's modal editing paradigm offers productivity gains that complement—rather than compete with—modern AI tools.
+Try one motion in a file you already need to edit. Once you stop looking it up, add another.
 
 **The bottom line:** Touch typing makes you faster at *entering* text. Vim makes you faster at *working with* text. In a world where AI handles much of the text entry, Vim's value proposition has never been stronger.
 
