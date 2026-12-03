@@ -20,4 +20,4 @@ jobs:
         run: |
           npm install --no-save playwright@1.65.1
           npx playwright install --with-deps chromium
-      - run: node --test tests/navigation-accessibility.cjs
+      - run: node --test tests/*.cjs
