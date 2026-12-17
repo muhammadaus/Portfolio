@@ -43,7 +43,7 @@
         .blog-post ul, .blog-post ol { margin: 1rem 0 1.5rem 2rem; }
         .blog-post li { color: var(--text-secondary); margin: 0.75rem 0; line-height: 1.8; }
         .blog-post blockquote { border: 1px solid rgba(102, 126, 234, 0.16); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; color: var(--text-secondary); font-style: italic; background: var(--bg-primary); }
-        .article-diagram { display: block; width: 100%; margin: 2rem 0; border-radius: 8px; border: 1px solid rgba(102, 126, 234, 0.2); background: var(--bg-primary); }
+        .article-diagram { display: block; width: 100%; height: auto; margin: 2rem 0; border-radius: 8px; border: 1px solid rgba(102, 126, 234, 0.2); background: var(--bg-primary); }
         @media (max-width: 768px) {
             .blog-post { margin: 70px 1rem 30px; padding: 1.5rem; }
             .blog-post h1 { font-size: 1.8rem; }
@@ -55,7 +55,7 @@
     <div class="blog-post">
         <div class="post-actions">
             <a href="index_ja.html#blog" class="back-link">ポートフォリオへ戻る</a>
-            <a href="spatial-locality-blog.html" class="lang-link">English</a>
+            <a href="spatial-locality-blog.html" class="lang-link" lang="en" hreflang="en">English</a>
         </div>
 
         <h1>最適化で見るべきもの: ツールより先に空間的局所性を見る</h1>
@@ -81,7 +81,7 @@
 
         <p>大事なのは、ライブラリ名の前にデータの形を見ることです。</p>
 
-        <img src="./img/blog/data-shapes-locality.svg" alt="連続した Structure-of-Arrays とポインタの多いオブジェクト構造を比較する図" class="article-diagram">
+        <img src="./img/blog/data-shapes-locality.svg" width="1100" height="620" alt="連続した Structure-of-Arrays とポインタの多いオブジェクト構造を比較する図" class="article-diagram">
 
         <h2>空間的局所性</h2>
 
@@ -136,7 +136,7 @@ Index rebuilt per call:
 
         <p>また、データがロードされた後は PBF と GeoParquet の違いはクエリ速度にほとんど影響しませんでした。PBF か GeoParquet かは ingestion の問題であり、matching speed の問題ではありません。ロード時の関心とホットパスの関心を分けることも、最適化では大事です。</p>
 
-        <img src="./img/blog/cached-vs-rebuilt-index.svg" alt="キャッシュされた長時間稼働インデックスと再構築されるバッチパイプラインを示す図" class="article-diagram">
+        <img src="./img/blog/cached-vs-rebuilt-index.svg" width="1100" height="700" alt="キャッシュされた長時間稼働インデックスと再構築されるバッチパイプラインを示す図" class="article-diagram">
 
         <h2>Low-Level Customization が効く場面</h2>
 
