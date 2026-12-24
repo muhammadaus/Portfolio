@@ -10,13 +10,20 @@ jobs = [
  ('Hitachi Construction Machinery', 'Aug 2022–Aug 2024', 'Software Engineer', 'ソフトウェアエンジニア', 'Verified hydraulic control models with MATLAB, Simulink and MIL/HIL tests. Combined SQL extraction and Python analysis into one workflow, doubling analysis efficiency.', 'MATLAB・SimulinkとMIL/HIL試験で油圧制御モデルを検証。SQLによる抽出とPythonでの解析を統合し、分析効率を2倍に改善。'),
  ('Kashiwa Tech', 'Apr 2020–Jul 2022', 'Design Engineer', '設計エンジニア', 'Calculated flow and pressure loss and prepared marine fire-suppression piping specifications for 25 large vessels.', '大型船25隻の消火配管について流量・圧力損失を計算し、仕様書を作成。')]
 projects = [
- ('PBF processing', 'Rust / Python', 'How data layout and repeated index construction affect geospatial processing time.', '地理空間データ処理で、データ配置と索引の再構築が処理時間に与える影響を解説。', 'spatial-locality-blog.html','Read the analysis','技術解説'),
- ('Portfolio', 'Python / HTML / CSS', 'A bilingual static site generated from a shared work history, with keyboard navigation tests at two screen widths.', '共通の職歴データから日英の静的サイトを生成。2種類の画面幅でキーボード操作をテスト。', 'https://github.com/muhammadaus/Portfolio','Source code','ソースコード')]
+ ('PBF processing', 'Rust / Python', 'How data layout and repeated index construction affect geospatial processing time.', '地理空間データ処理で、データ配置と索引の再構築が処理時間に与える影響を解説。', (
+  ('spatial-locality-blog.html', 'Read the analysis · PBF processing', '技術解説 · PBF processing', 'spatial-locality-blog-ja.html'),
+  ('https://github.com/muhammadaus/HL-Optimizer', 'Benchmark code — HL-Optimizer', 'ベンチマークのコード — HL-Optimizer'),
+ )),
+ ('Portfolio', 'Python / HTML / CSS', 'A bilingual static site generated from a shared work history, with keyboard navigation tests at two screen widths.', '共通の職歴データから日英の静的サイトを生成。2種類の画面幅でキーボード操作をテスト。', (
+  ('https://github.com/muhammadaus/Portfolio', 'Source code · Portfolio', 'ソースコード · Portfolio'),
+ ))]
 for ja in (False, True):
  def t(en, jp): return jp if ja else en
  def link(url, label): return f'<a href="{escape(url)}">{escape(label)}</a>'
+ def project_link(url, label, label_ja, url_ja=None):
+  return f'<div>{link(t(url, url_ja or url), t(label, label_ja))}</div>'
  exp=''.join(f'<article class="job"><div><small>{date}</small><h3>{co}</h3></div><div><b>{t(role,jrole)}</b><p>{t(text,jtext)}</p></div></article>' for co,date,role,jrole,text,jtext in jobs)
- cards=''.join(f'<article class="card"><small>{stack}</small><h3>{name}</h3><p>{t(text,jtext)}</p>{link("spatial-locality-blog-ja.html" if ja and url == "spatial-locality-blog.html" else url,t(label,jlabel)+" · "+name)}</article>' for name,stack,text,jtext,url,label,jlabel in projects)
+ cards=''.join(f'<article class="card"><small>{stack}</small><h3>{name}</h3><p>{t(text,jtext)}</p>{"".join(project_link(*entry) for entry in evidence)}</article>' for name,stack,text,jtext,evidence in projects)
  role=t('Software engineer · Python, data & systems','ソフトウェアエンジニア｜Python・データ処理・制御システム')
  intro=t('I build and debug software that works with physical-world data: audio streams at Nissan, road networks at LocationMind and hydraulic control signals at Hitachi Construction Machinery.', '日産自動車では音声ストリーム、LocationMindでは道路網、日立建機では油圧制御信号を扱ってきました。実機から届くデータをもとに、ソフトウェアを開発し、不具合の原因を調べています。')
  experience=t('Experience','職歴'); work=t('Selected projects','開発実績'); contact=t('Contact','連絡先'); lang=t('en','ja'); other=link(t('index_ja.html','index.html'),t('日本語','English'))
