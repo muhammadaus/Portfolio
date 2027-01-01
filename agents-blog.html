@@ -15,14 +15,9 @@
             background: var(--bg-secondary);
             border-radius: 12px;
         }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 2rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .back-link:hover { text-decoration: underline; }
+        .article-return { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 2rem; }
+        .article-return a { font-weight: 500; }
+        .article-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
         .blog-post h1 { color: var(--primary-color); font-size: 2.5rem; margin-bottom: 2rem; }
         .blog-post h2 { color: var(--text-primary); font-size: 1.8rem; margin-top: 3rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem; }
         .blog-post h3 { color: var(--text-primary); font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.75rem; }
@@ -47,7 +42,11 @@
 </head>
 <body>
     <div class="blog-post">
-        <a href="index.html#blog" class="back-link">← Back to Portfolio</a>
+        <nav class="article-return" aria-label="Portfolio writing">
+            <a href="index.html#blog">Back to Engineering notes</a>
+            <a href="index_ja.html#blog" lang="ja" hreflang="ja">技術ノートに戻る（日本語）</a>
+        </nav>
+    <main>
 <h1>Autonomous Agents: From Claude Code to Self-Running Systems</h1>
 
 <h2>Introduction: The Age of Autonomous AI</h2>
@@ -362,6 +361,7 @@ Verify by: Running the rate_limit_test.py suite"
 <hr>
 <p><em>Written with Claude Code, naturally. The meta-level automation continues.</em></p>
 
+    </main>
     </div>
 </body>
 </html>
